@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<title>60-Day Placement Sprint Tracker</title>
+<meta name="description" content="Track the Padho with Pratyush 60-day placement sprint. Same plan, same links, with sign-in so progress syncs between phone and PC.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<style>
+:root{--bg:#09090b;--s1:#131316;--s2:#18181b;--s3:#27272a;--tx:#f4f4f5;--tx2:#a1a1aa;--mu:#63636d;--ac:#8b5cf6;--ac2:#3b82f6;--grad:linear-gradient(135deg,#8b5cf6,#3b82f6);--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--bd:#27272a;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;background-image:radial-gradient(900px 400px at 50% -120px,rgba(139,92,246,.18),transparent)}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd)}
+.top-in{display:flex;align-items:center;gap:12px;height:60px}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 24px rgba(139,92,246,.4)}
+.brand small{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2);font-weight:600;line-height:1}
+.brand b{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.sp{flex:1}
+.sync{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--tx2);padding:6px 10px;border:1px solid var(--bd);border-radius:99px;background:var(--s1)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mu)}
+.sync[data-s=ok] .dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.sync[data-s=busy] .dot{background:var(--warn);animation:pulse 1s infinite}
+.sync[data-s=off] .dot{background:var(--bad)}
+@keyframes pulse{50%{opacity:.3}}
+.avatar{width:36px;height:36px;border-radius:50%;border:1px solid var(--bd);background:var(--s2);display:grid;place-items:center;cursor:pointer;font-weight:600;font-size:14px}
+.avatar.in{background:var(--grad);border:0}
+.banner{margin-top:14px;padding:12px 14px;border-radius:14px;border:1px solid rgba(59,130,246,.3);background:linear-gradient(135deg,rgba(139,92,246,.14),rgba(59,130,246,.14));display:flex;gap:12px;align-items:center;font-size:14px}
+.banner span{flex:1;color:#d4d4d8}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--bd);background:var(--s2);border-radius:12px;padding:10px 16px;font-weight:500;cursor:pointer;transition:.15s;min-height:44px;font-size:14px}
+.btn:hover{border-color:#3f3f46}
+.btn.p{background:var(--grad);border:0;box-shadow:0 6px 24px -6px rgba(139,92,246,.6);font-weight:600}
+.btn.p:active{transform:scale(.98)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:13px}
+.hero{margin-top:16px;border-radius:22px;padding:20px;border:1px solid var(--bd);background:linear-gradient(160deg,rgba(139,92,246,.16),rgba(24,24,27,.9) 55%);display:flex;gap:18px;align-items:center;position:relative;overflow:hidden}
+.ring{width:104px;height:104px;flex:none;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:24px;font-weight:700}
+.hero h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);font-weight:600}
+.hero .big{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;margin:2px 0}
+.hero p{color:var(--tx2);font-size:14px;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
+.tile{background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:12px 10px;text-align:center}
+.tile b{display:block;font-size:20px;font-weight:700;line-height:1.2}
+.tile b i{font-style:normal;font-size:11px;color:var(--mu);font-weight:500}
+.tile span{font-size:11px;color:var(--tx2);letter-spacing:.04em}
+.streak{margin-top:10px;font-size:13px;color:var(--tx2);text-align:center}
+.tools{position:sticky;top:60px;z-index:15;background:var(--bg);box-shadow:0 10px 12px -8px var(--bg);padding:12px 0 10px;margin-top:6px}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mu)}
+.search input{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:12px 14px 12px 42px;outline:0;font-size:15px}
+.search input:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--bd);background:var(--s2);color:var(--tx2);border-radius:99px;padding:7px 14px;font-size:13px;cursor:pointer;white-space:nowrap;min-height:36px}
+.chip[aria-pressed=true]{background:rgba(139,92,246,.18);border-color:rgba(139,92,246,.6);color:#fff}
+.phase{display:flex;align-items:center;gap:12px;margin:26px 2px 12px}
+.phase h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2);font-weight:600;white-space:nowrap}
+.phase i{flex:1;height:1px;background:var(--bd)}
+.phase span{font-size:12px;color:var(--mu);white-space:nowrap}
+details.day{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:10px;transition:border-color .2s;scroll-margin-top:190px}
+details.day[open]{border-color:#3f3f46;background:var(--s2)}
+details.day[data-done="1"]{border-color:rgba(16,185,129,.35)}
+details.day[data-cur="1"]{border-color:rgba(139,92,246,.7);box-shadow:0 0 0 1px rgba(139,92,246,.25),0 10px 40px -16px rgba(139,92,246,.5)}
+summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px;cursor:pointer;min-height:64px}
+summary::-webkit-details-marker{display:none}
+.dn{width:42px;height:42px;flex:none;border-radius:12px;background:var(--s3);display:grid;place-items:center;font-weight:700;font-size:15px}
+details[data-done="1"] .dn{background:rgba(16,185,129,.16);color:var(--ok)}
+details[data-cur="1"] .dn{background:var(--grad);color:#fff}
+.dt{flex:1;min-width:0}
+.dt .t{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.dt .m{display:block;font-size:12.5px;color:var(--tx2);margin-top:2px}
+.bar{height:4px;border-radius:4px;background:var(--s3);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:4px;transition:width .3s}
+details[data-done="1"] .bar i{background:var(--ok)}
+.car{color:var(--mu);transition:transform .2s;flex:none}
+details[open] .car{transform:rotate(90deg)}
+.body{padding:2px 14px 16px}
+.sec{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);font-weight:600;margin:14px 0 6px}
+ul{list-style:none}
+li{display:flex;align-items:center;gap:12px;padding:4px 0;min-height:48px;border-top:1px solid rgba(39,39,42,.6)}
+li:first-child{border-top:0}
+.cb{position:relative;width:26px;height:26px;flex:none;cursor:pointer}
+.cb input{position:absolute;inset:-9px;width:44px;height:44px;opacity:0;cursor:pointer;margin:0;z-index:2}
+.cb s{position:absolute;inset:0;border:2px solid #3f3f46;border-radius:8px;transition:.15s;display:grid;place-items:center}
+.cb s svg{opacity:0;transform:scale(.6);transition:.15s}
+.cb input:checked+s{background:var(--grad);border-color:transparent}
+.cb input:checked+s svg{opacity:1;transform:none}
+.cb input:focus-visible+s{box-shadow:0 0 0 3px rgba(139,92,246,.4)}
+li a{flex:1;text-decoration:none;font-size:14.5px;line-height:1.35;padding:6px 0;min-width:0;overflow-wrap:anywhere}
+li a:hover{text-decoration:underline}
+li.on a{color:var(--mu);text-decoration:line-through}
+.tag{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:7px}
+.tag.E{background:rgba(16,185,129,.14);color:var(--ok);border:1px solid rgba(16,185,129,.25)}
+.tag.M{background:rgba(245,158,11,.14);color:var(--warn);border:1px solid rgba(245,158,11,.25)}
+.tag.H{background:rgba(239,68,68,.14);color:var(--bad);border:1px solid rgba(239,68,68,.25)}
+.tag.AI{background:rgba(6,182,212,.14);color:#22d3ee;border:1px solid rgba(6,182,212,.25)}
+.theory{font-size:13.5px;color:var(--tx2);margin-top:12px}
+.theory a{color:var(--ac2)}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(139,92,246,.09);border:1px solid rgba(139,92,246,.22);font-size:14px;color:#d4d4d8}
+.note b{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:2px}
+.actions{margin-top:14px;display:flex;gap:8px}
+.empty{text-align:center;color:var(--tx2);padding:40px 0}
+footer{margin:36px 0 90px;padding-top:20px;border-top:1px solid var(--bd);font-size:13px;color:var(--tx2)}
+footer p{margin-bottom:10px}
+footer a{color:var(--ac2)}
+.rhythm{padding:14px;border-radius:14px;background:var(--s1);border:1px solid var(--bd);margin-bottom:14px}
+.rhythm b{color:var(--tx)}
+dialog{border:0;background:transparent;color:var(--tx);max-width:none;max-height:none;width:100%;height:100%;padding:0}
+dialog::backdrop{background:rgba(0,0,0,.65);backdrop-filter:blur(4px)}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:440px;margin:0 auto;background:var(--s2);border:1px solid var(--bd);border-radius:24px 24px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@media(min-width:560px){.sheet{bottom:auto;top:50%;transform:translateY(-50%);border-radius:24px;animation:none}}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{font-size:22px;letter-spacing:-.01em}
+.sheet p.s{color:var(--tx2);font-size:14px;margin:4px 0 16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:4px;margin-bottom:14px}
+.seg button{border:0;background:none;border-radius:9px;padding:9px;cursor:pointer;color:var(--tx2);font-weight:500}
+.seg button[aria-pressed=true]{background:var(--s3);color:#fff}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:12px;color:var(--tx2);margin-bottom:5px}
+.field input{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;font-size:16px;outline:0}
+.field input:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(139,92,246,.18)}
+.err{color:#fca5a5;font-size:13.5px;min-height:20px;margin-bottom:8px}
+.sheet .btn.p{width:100%}
+.x{position:absolute;right:14px;top:14px;border:0;background:var(--s3);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--s3);border:1px solid #3f3f46;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:420px){.hero{flex-direction:column;text-align:center}.hero .big{font-size:26px}.tiles{gap:8px}.sync em{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <div class="logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5 9-11"/></svg></div>
+  <div class="brand"><small>Padho with Pratyush</small><b>60-Day Sprint</b></div>
+  <div class="sp"></div>
+  <div class="sync" id="sync" data-s="guest"><span class="dot"></span><em id="syncTxt">Guest</em></div>
+  <button class="avatar" id="acct" aria-label="Account" type="button">?</button>
+</div></header>
+
+<div class="wrap">
+  <div class="banner" id="banner"><span>Sign in to keep your progress in sync on phone and PC.</span><button class="btn p sm" id="bannerBtn" type="button">Sign in</button></div>
+
+  <section class="hero">
+    <div class="ring"><svg width="104" height="104" viewBox="0 0 104 104"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#3b82f6"/></linearGradient></defs><circle cx="52" cy="52" r="44" fill="none" stroke="#27272a" stroke-width="9"/><circle id="arc" cx="52" cy="52" r="44" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset .6s ease"/></svg><b id="pct">0%</b></div>
+    <div style="flex:1;min-width:0">
+      <h2 id="heroLabel">Up next</h2>
+      <div class="big" id="heroBig">Day 1</div>
+      <p id="heroSub">2 hrs videos + 1 hr practice.</p>
+      <button class="btn p" id="cont" type="button">Continue</button>
+    </div>
+  </section>
+
+  <div class="tiles">
+    <div class="tile"><b id="t-days">0</b><span>Days</span></div>
+    <div class="tile"><b id="t-vids">0</b><span>Videos</span></div>
+    <div class="tile"><b id="t-probs">0</b><span>Problems</span></div>
+    <div class="tile"><b id="t-hours">0</b><span>Hours</span></div>
+  </div>
+  <div class="streak" id="streak"></div>
+
+  <div class="tools">
+    <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search topics, videos or problems" autocomplete="off"></label>
+    <div class="chips" id="chips">
+      <button class="chip" data-f="all" aria-pressed="true" type="button">All</button>
+      <button class="chip" data-f="0" aria-pressed="false" type="button">Foundation</button>
+      <button class="chip" data-f="1" aria-pressed="false" type="button">Core Patterns</button>
+      <button class="chip" data-f="2" aria-pressed="false" type="button">DSA + AI</button>
+      <button class="chip" data-f="3" aria-pressed="false" type="button">Revision</button>
+      <button class="chip" id="hide" aria-pressed="false" type="button">Hide done</button>
+    </div>
+  </div>
+
+  <main id="list"></main>
+
+  <footer>
+    <div class="rhythm"><p><b>Rozana rhythm:</b> 2 ghante videos dekho (notes banao, sirf play mat karo), phir 1 ghanta us din ke problems pe. Problem 30 min mein na bane to solution dekho, samjho, aur agle din bina dekhe dobara likho.</p><p style="margin:0">162 videos, 175 LeetCode problems, GFG theory links, 60 days.</p></div>
+    <p>The plan, videos and problem links are by <b>Pratyush Narain (Padho with Pratyush)</b>. Original page: <a href="https://perryvegehan.github.io/PWP_2_Months/" target="_blank" rel="noopener">perryvegehan.github.io/PWP_2_Months</a>. This is an independent tracker with sign-in sync, not affiliated with the original.</p>
+    <p><button class="btn sm" id="reset" type="button">Reset my progress</button></p>
+  </footer>
+</div>
+
+<dialog id="dlg"><div class="sheet" id="sheet"></div></dialog>
+<div class="toast" id="toast"></div>
+<script src="/data.js"></script>
+<script>
+const PHASES=["Foundation","Core Patterns","DSA + AI","Revision & Interviews"];
+const LS="pwp60.v2",LS_OLD="pwp60.v1",LS_TOK="pwp60.token",LS_EM="pwp60.email";
+const VT=DATA.reduce((a,d)=>a+d.v.length,0),PT=DATA.reduce((a,d)=>a+d.p.length,0),TOTAL=VT+PT;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const keysOf=d=>[...d.v.map((_,i)=>"v"+d.n+"-"+i),...d.p.map((_,i)=>"p"+d.n+"-"+i)];
+
+let prog={};            // key -> signed ts (+done, -undone)
+let token=localStorage.getItem(LS_TOK)||"",email=localStorage.getItem(LS_EM)||"";
+let filter="all",hideDone=false,query="";
+const isOn=k=>(prog[k]||0)>0;
+try{prog=JSON.parse(localStorage.getItem(LS)||"{}")||{}}catch(e){prog={}}
+// import progress from the original tracker's browser storage, once
+try{const old=JSON.parse(localStorage.getItem(LS_OLD)||"null");if(old&&!localStorage.getItem(LS+".imp")){const t=Date.now();for(const k in old){if(old[k]&&!(k in prog))prog[k]=t}localStorage.setItem(LS+".imp","1")}}catch(e){}
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(prog))}catch(e){}};
+const dayDone=d=>keysOf(d).every(isOn);
+const dayCount=d=>keysOf(d).filter(isOn).length;
+const curDay=()=>DATA.find(d=>!dayDone(d));
+
+function merge(a,b){const o={...a};for(const k in b){const v=b[k];if(typeof v!=="number")continue;if(!(k in o)||Math.abs(v)>Math.abs(o[k]))o[k]=v}return o}
+
+/* ---------- sync ---------- */
+function setSync(s,t){const e=$("sync");e.dataset.s=s;$("syncTxt").textContent=t}
+function paintAuth(){
+  const on=!!token;
+  $("banner").hidden=on;
+  const a=$("acct");a.className="avatar"+(on?" in":"");a.textContent=on?(email[0]||"U").toUpperCase():"?";
+  if(!on)setSync("guest","Guest");
+}
+async function api(path,opt={}){
+  const r=await fetch(path,{...opt,headers:{"content-type":"application/json",...(token?{authorization:"Bearer "+token}:{}),...(opt.headers||{})}});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401&&token&&!path.startsWith("/api/log")&&!path.startsWith("/api/reg")){signOutLocal();toast("Session expired. Sign in again.")}
+  if(!r.ok)throw Object.assign(new Error(j.error||"Request failed"),{status:r.status});
+  return j;
+}
+let pushT=null,pushing=false;
+function queuePush(){if(!token)return;setSync("busy","Saving");clearTimeout(pushT);pushT=setTimeout(push,500)}
+async function push(){
+  if(!token||pushing)return;pushing=true;
+  try{const j=await api("/api/progress",{method:"PUT",body:JSON.stringify({progress:prog})});prog=merge(prog,j.progress);persist();setSync("ok","Synced");render()}
+  catch(e){setSync("off","Offline")}finally{pushing=false}
+}
+async function pull(){
+  if(!token)return;setSync("busy","Syncing");
+  try{const j=await api("/api/progress");const before=JSON.stringify(prog);prog=merge(prog,j.progress);persist();render();
+    // push back anything the server lacks
+    const need=Object.keys(prog).some(k=>!(k in j.progress)||Math.abs(prog[k])>Math.abs(j.progress[k]));
+    if(need)await push();else setSync("ok","Synced")}
+  catch(e){if(token)setSync("off","Offline")}
+}
+function signOutLocal(){token="";email="";localStorage.removeItem(LS_TOK);localStorage.removeItem(LS_EM);paintAuth()}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
+addEventListener("online",pull);
+
+/* ---------- render ---------- */
+function matches(d){
+  if(!query)return true;const q=query.toLowerCase();
+  return d.top.toLowerCase().includes(q)||d.v.some(v=>v.t.toLowerCase().includes(q))||d.p.some(p=>p.t.toLowerCase().includes(q))||String(d.n)===q||("day "+d.n)===q;
+}
+const CHK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l5 5 9-11"/></svg>';
+const DIFF={E:"Easy",M:"Medium",H:"Hard"};
+function render(){
+  const list=$("list");
+  const open=new Set([...list.querySelectorAll("details.day[open]")].map(e=>e.dataset.n));
+  const cur=curDay();let html="",last=-1,shown=0;
+  DATA.forEach(d=>{
+    if(filter!=="all"&&String(d.ph)!==filter)return;
+    if(!matches(d))return;
+    const dd=dayDone(d);if(hideDone&&dd)return;shown++;
+    if(d.ph!==last){const inP=DATA.filter(x=>x.ph===d.ph);
+      html+='<div class="phase"><h3>'+esc(PHASES[d.ph])+'</h3><i></i><span>Day '+inP[0].n+'&ndash;'+inP[inP.length-1].n+' &middot; '+inP.filter(dayDone).length+'/'+inP.length+'</span></div>';last=d.ph}
+    const tot=keysOf(d).length,got=dayCount(d),pct=Math.round(got/tot*100),isCur=cur&&cur.n===d.n;
+    html+='<details class="day" id="day'+d.n+'" data-n="'+d.n+'" data-done="'+(dd?1:0)+'" data-cur="'+(isCur?1:0)+'"'+(open.has(String(d.n))?" open":"")+'><summary><span class="dn">'+(dd?CHK.replace('#fff','#10b981'):d.n)+'</span><span class="dt"><span class="t">'+esc(d.top)+'</span><span class="m">'+d.v.length+' video'+(d.v.length>1?"s":"")+' &middot; '+d.p.length+' problem'+(d.p.length>1?"s":"")+' &middot; '+got+'/'+tot+(isCur?' &middot; <b style="color:#a78bfa">Up next</b>':'')+'</span><span class="bar"><i style="width:'+pct+'%"></i></span></span><svg class="car" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></summary><div class="body">';
+    html+='<div class="sec">Watch &middot; ~2 hrs</div><ul>';
+    d.v.forEach((v,i)=>{const k="v"+d.n+"-"+i,on=isOn(k);
+      html+='<li class="'+(on?"on":"")+'"><label class="cb"><input type="checkbox" data-k="'+k+'"'+(on?" checked":"")+' aria-label="Mark video watched"><s>'+CHK+'</s></label><a href="https://www.youtube.com/watch?v='+v.id+'" target="_blank" rel="noopener">'+esc(v.t)+'</a>'+(v.k==="ai"?'<span class="tag AI">AI</span>':'')+'</li>'});
+    html+='</ul><div class="sec">Practice &middot; ~1 hr</div><ul>';
+    d.p.forEach((p,i)=>{const k="p"+d.n+"-"+i,on=isOn(k);
+      html+='<li class="'+(on?"on":"")+'"><label class="cb"><input type="checkbox" data-k="'+k+'"'+(on?" checked":"")+' aria-label="Mark problem solved"><s>'+CHK+'</s></label><a href="https://leetcode.com/problems/'+p.s+'/" target="_blank" rel="noopener">'+esc(p.t)+'</a><span class="tag '+p.d+'">'+(DIFF[p.d]||p.d)+'</span></li>'});
+    html+='</ul>';
+    if(d.g)html+='<p class="theory">Theory padhni ho to &rarr; <a href="'+d.g+'" target="_blank" rel="noopener">GeeksforGeeks notes</a></p>';
+    html+='<div class="note"><b>Aaj ka focus</b>'+esc(d.note)+'</div>';
+    html+='<div class="actions"><button class="btn sm" data-all="'+d.n+'" type="button">'+(dd?"Mark day as not done":"Mark whole day done")+'</button></div>';
+    html+='</div></details>';
+  });
+  if(!shown)html='<p class="empty">'+(query?"Nothing matches that search.":"Sab done hai. Shabash!")+'</p>';
+  list.innerHTML=html;stats();
+}
+function streakCalc(){
+  const days=new Set();for(const k in prog){if(prog[k]>0)days.add(new Date(prog[k]).toLocaleDateString("en-CA"))}
+  let s=0,d=new Date();if(!days.has(d.toLocaleDateString("en-CA")))d.setDate(d.getDate()-1);
+  while(days.has(d.toLocaleDateString("en-CA"))){s++;d.setDate(d.getDate()-1)}return s;
+}
+function stats(){
+  const days=DATA.filter(dayDone).length;
+  const vids=DATA.reduce((a,d)=>a+d.v.filter((_,i)=>isOn("v"+d.n+"-"+i)).length,0);
+  const probs=DATA.reduce((a,d)=>a+d.p.filter((_,i)=>isOn("p"+d.n+"-"+i)).length,0);
+  const pct=Math.round((vids+probs)/TOTAL*100);
+  $("pct").textContent=pct+"%";$("arc").style.strokeDashoffset=276.5*(1-(vids+probs)/TOTAL);
+  $("t-days").innerHTML=days+'<i>/60</i>';$("t-vids").innerHTML=vids+'<i>/'+VT+'</i>';$("t-probs").innerHTML=probs+'<i>/'+PT+'</i>';
+  $("t-hours").innerHTML=Math.round(vids*.6+probs*.33)+'<i>h</i>';
+  const c=curDay();
+  if(c){const first=!Object.keys(prog).some(isOn);$("heroLabel").textContent=first?"Start here":"Up next";$("heroBig").textContent="Day "+c.n;$("heroSub").textContent=c.top;$("cont").textContent=first?"Start Day "+c.n:"Continue Day "+c.n;$("cont").dataset.n=c.n}
+  else{$("heroLabel").textContent="Complete";$("heroBig").textContent="All 60 days done";$("heroSub").textContent="Go get that offer.";$("cont").hidden=true}
+  const st=streakCalc();$("streak").textContent=st?"🔥 "+st+"-day streak":"Tick something today to start a streak";
+}
+/* ---------- events ---------- */
+function setKeys(keys,on){const t=Date.now();keys.forEach(k=>prog[k]=on?t:-t);persist();queuePush()}
+$("list").addEventListener("change",e=>{
+  const cb=e.target.closest("input[type=checkbox]");if(!cb)return;
+  setKeys([cb.dataset.k],cb.checked);
+  const det=cb.closest("details"),d=DATA.find(x=>x.n===+det.dataset.n);cb.closest("li").classList.toggle("on",cb.checked);
+  const wasDone=det.dataset.done==="1",nowDone=dayDone(d);
+  if(wasDone!==nowDone||true){const o=det.open;render();const n=$("day"+d.n);if(n&&o)n.open=true;if(nowDone&&!wasDone)toast("Day "+d.n+" done. Nice.")}
+});
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("[data-all]");if(!b)return;
+  const d=DATA.find(x=>x.n===+b.dataset.all);const to=!dayDone(d);setKeys(keysOf(d),to);render();const n=$("day"+d.n);if(n)n.open=true;if(to)toast("Day "+d.n+" done. Nice.");
+});
+$("cont").onclick=()=>{filter="all";query="";$("q").value="";setChips();render();const n=$("day"+$("cont").dataset.n);if(n){n.open=true;n.scrollIntoView({behavior:"smooth",block:"start"})}};
+function setChips(){document.querySelectorAll("#chips .chip[data-f]").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===filter))}
+$("chips").addEventListener("click",e=>{const c=e.target.closest(".chip");if(!c)return;if(c.id==="hide"){hideDone=!hideDone;c.setAttribute("aria-pressed",hideDone)}else{filter=c.dataset.f;setChips()}render()});
+$("q").addEventListener("input",e=>{query=e.target.value.trim();render()});
+$("reset").onclick=()=>{if(confirm("Reset all your progress"+(token?" on every device":"")+"? This cannot be undone.")){const t=Date.now();Object.keys(prog).forEach(k=>prog[k]=-t);persist();render();queuePush()}};
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2400)}
+
+/* ---------- auth sheet ---------- */
+const dlg=$("dlg");let mode="in";
+function openAuth(){
+  if(token){$("sheet").innerHTML='<button class="x" aria-label="Close" type="button" id="xx">&times;</button><h2>Signed in</h2><p class="s">'+esc(email)+'<br>Your progress syncs automatically across devices.</p><button class="btn" id="syncNow" type="button" style="width:100%;margin-bottom:10px">Sync now</button><button class="btn" id="out" type="button" style="width:100%">Sign out</button>';
+    dlg.showModal();$("xx").onclick=()=>dlg.close();
+    $("syncNow").onclick=async()=>{await pull();toast("Synced");dlg.close()};
+    $("out").onclick=async()=>{try{await api("/api/logout",{method:"POST"})}catch(e){}signOutLocal();dlg.close();toast("Signed out")};return}
+  paintForm();dlg.showModal();
+}
+function paintForm(err){
+  $("sheet").innerHTML='<button class="x" aria-label="Close" type="button" id="xx">&times;</button><h2>'+(mode==="in"?"Welcome back":"Create account")+'</h2><p class="s">'+(mode==="in"?"Sign in to load your progress.":"Your current progress on this device is kept and synced.")+'</p><div class="seg"><button type="button" data-m="in" aria-pressed="'+(mode==="in")+'">Sign in</button><button type="button" data-m="up" aria-pressed="'+(mode==="up")+'">Create account</button></div><form id="f"><label class="field"><span>Email</span><input id="em" type="email" autocomplete="email" required inputmode="email" value="'+esc($("em")?.value||"")+'"></label><label class="field"><span>Password'+(mode==="up"?" (8+ characters)":"")+'</span><input id="pw" type="password" autocomplete="'+(mode==="in"?"current-password":"new-password")+'" required minlength="8"></label><div class="err" id="err">'+esc(err||"")+'</div><button class="btn p" id="go" type="submit">'+(mode==="in"?"Sign in":"Create account")+'</button></form>';
+  $("xx").onclick=()=>dlg.close();
+  $("sheet").querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{const e=$("em").value;mode=b.dataset.m;paintForm();$("em").value=e});
+  $("f").onsubmit=async ev=>{ev.preventDefault();const g=$("go");g.disabled=true;g.textContent="Please wait";
+    try{const j=await api(mode==="in"?"/api/login":"/api/register",{method:"POST",body:JSON.stringify({email:$("em").value,password:$("pw").value})});
+      token=j.token;email=j.email;localStorage.setItem(LS_TOK,token);localStorage.setItem(LS_EM,email);paintAuth();dlg.close();toast("Signed in as "+email);await pull()}
+    catch(e){const em=$("em").value;paintForm(e.message);$("em").value=em}};
+}
+$("acct").onclick=openAuth;$("bannerBtn").onclick=openAuth;
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+
+paintAuth();render();pull();
+</script>
+</body>
+</html>
