@@ -1,0 +1,14 @@
+name = "pwp-tracker"
+main = "worker.js"
+compatibility_date = "2024-11-01"
+account_id = "180c0a46082ae92801037178ccc501ae"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "KV"
+id = "95053fc69852425a84460b41bf93aed2"
