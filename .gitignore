@@ -2,3 +2,4 @@ node_modules
 .wrangler
 e2e.mjs
 package*.json
+.claude/settings.local.json
